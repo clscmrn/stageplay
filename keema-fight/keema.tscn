@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6dx3fuc74d4o"]
+
+[ext_resource type="Texture2D" uid="uid://cwpludmij7wj3" path="res://Xun1Pixel.png" id="1_8dd0g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8dd0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8dd0g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="CanvasLayer"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(367, 115)
+scale = Vector2(1.479, 1.569)
+skew = -0.012217305
+sprite_frames = SubResource("SpriteFrames_8dd0g")
+flip_h = true

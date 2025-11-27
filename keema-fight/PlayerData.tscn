@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3 uid="uid://dk450wfc25sf2"]
+
+[ext_resource type="Texture2D" uid="uid://bsbre6rqeopa1" path="res://stage/stage_icon.png" id="1_7odln"]
+[ext_resource type="Script" uid="uid://btovidgojhwmc" path="res://label.gd" id="1_dlt2f"]
+[ext_resource type="AudioStream" uid="uid://ckg87n7a7xu83" path="res://sfx/intuitionSfx.mp3" id="3_1hcod"]
+[ext_resource type="Script" uid="uid://cc2yflggqpwyc" path="res://audio_stream_player_2d.gd" id="3_3j112"]
+
+[sub_resource type="Theme" id="Theme_dlt2f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3j112"]
+bg_color = Color(1, 0.050980393, 0, 0.99215686)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_detail = 1
+expand_margin_left = 61.0
+expand_margin_top = 6.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="SystemFont" id="SystemFont_1hcod"]
+font_names = PackedStringArray("", "Px437 IBM XGA-AI 12x20")
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_7kb0u"]
+default_font = SubResource("SystemFont_1hcod")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dlt2f"]
+
+[sub_resource type="Theme" id="Theme_3j112"]
+
+[sub_resource type="SystemFont" id="SystemFont_7kb0u"]
+font_names = PackedStringArray("Px437 IBM XGA-AI 12x20")
+
+[node name="CanvasLayer" type="Node2D"]
+z_index = 4096
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = 5.0
+offset_right = -21.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerPanel" type="Panel" parent="Control"]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 3.0
+offset_right = 198.0
+offset_bottom = 60.0
+scale = Vector2(0.9846, 0.86949974)
+theme = SubResource("Theme_dlt2f")
+theme_override_styles/panel = SubResource("StyleBoxFlat_3j112")
+
+[node name="PlayerData" type="HBoxContainer" parent="Control/PlayerPanel"]
+layout_mode = 0
+offset_right = 114.0
+offset_bottom = 56.0
+
+[node name="Label" type="Label" parent="Control/PlayerPanel/PlayerData"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108.735, 0)
+layout_mode = 2
+theme = SubResource("Theme_7kb0u")
+theme_override_font_sizes/font_size = 11
+text = "The power of
+our hearts will
+always be with
+us."
+horizontal_alignment = 1
+autowrap_mode = 3
+script = ExtResource("1_dlt2f")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/PlayerPanel"]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_dlt2f")
+position = Vector2(-31, 22)
+scale = Vector2(1.4435786, 1.4703114)
+texture = ExtResource("1_7odln")
+
+[node name="Label" type="Label" parent="Control/PlayerPanel/Sprite2D"]
+offset_left = -18.70352
+offset_top = 16.323072
+offset_right = 29.29648
+offset_bottom = 35.366657
+scale = Vector2(0.7955229, 0.61419475)
+theme = SubResource("Theme_3j112")
+theme_override_fonts/font = SubResource("SystemFont_7kb0u")
+text = "STAGE"
+
+[node name="IntiuitionSfx" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_1hcod")
+script = ExtResource("3_3j112")

@@ -1,0 +1,78 @@
+[gd_scene load_steps=6 format=3 uid="uid://donmjbpsy54do"]
+
+[ext_resource type="Shader" uid="uid://cq2lvnjngqbhm" path="res://background2.gdshader" id="1_oabld"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7s6n"]
+
+[sub_resource type="Shader" id="Shader_oabld"]
+code = "shader_type canvas_item;
+render_mode blend_add;
+uniform float stripes = 6.0;
+uniform float stripe_thickness = 0.2;
+uniform vec3 stripe_color : source_color = vec3(0.59, 0.98, 0.69);
+uniform vec3 background_color : source_color = vec3(0.0, 0.0, 0.0);
+uniform float rotation = 0.0;
+uniform float wobble_strength = 0.05;
+uniform float osc_strength = 0.2;
+vec2 rot(vec2 uv, float angle) {
+    float s = sin(angle);
+    float c = cos(angle);
+    mat2 rotation_matrix = mat2(vec2(c, s), vec2(-s, c));
+    return uv * rotation_matrix;
+}
+
+void fragment() {
+    // Local UVs (tied to node geometry)
+    vec2 uv = UV - 0.5;
+
+    // Apply rotation with wobble
+    uv = rot(uv, rotation + sin(TIME) * wobble_strength);
+
+    // Vertical oscillation
+    float osc = sin(uv.x * 10.0 + TIME) * osc_strength;
+    uv.y += osc;
+
+    // Stripe pattern
+    float stripe_pos = fract(uv.y * stripes);
+    float mask = smoothstep(0.0, stripe_thickness, stripe_pos);
+
+    // Final color
+    vec3 final_color = mix(background_color, stripe_color, mask);
+    COLOR = vec4(final_color, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xehqc"]
+shader = SubResource("Shader_oabld")
+shader_parameter/stripes = 4.475
+shader_parameter/stripe_thickness = 2.91
+shader_parameter/stripe_color = Color(1, 1, 1, 1)
+shader_parameter/background_color = Color(0.006539212, 0.2479789, 0.15352023, 1)
+shader_parameter/rotation = -0.34
+shader_parameter/wobble_strength = 0.185
+shader_parameter/osc_strength = 0.11
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_splo0"]
+shader = ExtResource("1_oabld")
+shader_parameter/stripes = 24.05
+shader_parameter/stripe_thickness = -0.475
+shader_parameter/stripe_color = Color(0.0716666, 0.86, 0, 1)
+shader_parameter/background_color = Color(0.6762576, 1.0334624, 1.2223186, 1)
+
+[node name="background" type="Node2D"]
+material = SubResource("ShaderMaterial_i7s6n")
+scale = Vector2(0.9299271, 1.1021295)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0.39215687)
+texture_filter = 2
+material = SubResource("ShaderMaterial_xehqc")
+offset_right = 515.8381
+offset_bottom = 283.25333
+scale = Vector2(1.0029938, 1.0275506)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_splo0")
+offset_right = 515.67773
+offset_bottom = 283.65738
+scale = Vector2(1.0001899, 1.0260869)

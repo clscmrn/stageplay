@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://havhpq8n72sr"]
+
+[ext_resource type="PackedScene" uid="uid://donmjbpsy54do" path="res://background.tscn" id="1_ig7tw"]
+[ext_resource type="AudioStream" uid="uid://day78y361gln0" path="res://Kirby's Dream Land 3 - Hyper Zone 1.mp3" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b6dx3fuc74d4o" path="res://keema.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ddm7gacbrrvrh" path="res://stage.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dk450wfc25sf2" path="res://PlayerData.tscn" id="5_lquwl"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_0xm2m")
+autoplay = true
+
+[node name="background" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="Boss" parent="." instance=ExtResource("3_h2yge")]
+
+[node name="Stage" parent="." instance=ExtResource("4_1bvp3")]
+
+[node name="PlayerData" parent="." instance=ExtResource("5_lquwl")]
+position = Vector2(0.99999994, 4)
+rotation = -7.6891156e-05
+scale = Vector2(1.5037738, 1.155632)

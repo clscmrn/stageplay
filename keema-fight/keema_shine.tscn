@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://fu6n30wf8sq2"]
+
+[ext_resource type="Shader" uid="uid://dmph5cbl82htw" path="res://rain.gdshader" id="1_mo04x"]
+
+[sub_resource type="Gradient" id="Gradient_2qklh"]
+offsets = PackedFloat32Array(0, 0.008474576, 0.41525424, 1)
+colors = PackedColorArray(0.92941177, 1, 0, 1, 0.8571231, 0.8048982, 0.89153045, 1, 0.99999994, 0.86223245, 0.3057001, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_owe1o"]
+gradient = SubResource("Gradient_2qklh")
+width = 39
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lrm4y"]
+shader = ExtResource("1_mo04x")
+shader_parameter/pixelation = Vector2(64, 64)
+shader_parameter/gradient = SubResource("GradientTexture2D_owe1o")
+shader_parameter/spread = 0.28300001274398
+shader_parameter/size = 0.20800005738000005
+shader_parameter/speed = 1.0
+shader_parameter/ray1_density = 7.6550003636125
+shader_parameter/ray2_density = 4.454000211565
+shader_parameter/ray2_intensity = -0.32699992053250004
+shader_parameter/core_intensity = 0.75200008322
+shader_parameter/hdr = false
+shader_parameter/seed = 4.595
+
+[node name="Node2D" type="CanvasLayer"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_lrm4y")
+offset_left = 67.0
+offset_top = 44.0
+offset_right = 107.0
+offset_bottom = 84.0
+scale = Vector2(12.052631, 8.05)

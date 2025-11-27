@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddm7gacbrrvrh"]
+
+[ext_resource type="Texture2D" uid="uid://by0vo1pq5uw2q" path="res://stage_neutral.png" id="1_6eo5e"]
+[ext_resource type="PackedScene" uid="uid://fu6n30wf8sq2" path="res://keema_shine.tscn" id="2_aees8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6eo5e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6eo5e")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Stage" type="CanvasLayer"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(64, 207.00002)
+scale = Vector2(0.9588209, 0.9395834)
+sprite_frames = SubResource("SpriteFrames_6eo5e")
+
+[node name="Node2D" parent="." instance=ExtResource("2_aees8")]
+layer = 0
+offset = Vector2(231.26, -137.87)
+rotation = 2.9444926
+scale = Vector2(3.3192658, -4.1551323)
+transform = Transform2D(-3.255, 0.65, 4.015, 1.07, 231.26, -137.87)
+follow_viewport_enabled = true
